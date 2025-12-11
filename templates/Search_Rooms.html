@@ -1,0 +1,27 @@
+{%extends 'base.html'%}
+{%block content%}
+<h1>Rooms List</h1>
+<form method="post" action="{%url 'Search_Rooms'%}">
+    {%csrf_token%}
+    <p>Date Start: <input value="{{Start_Date}}" type="date" name="Date_start" min="{%now 'Y-m-d'%}" required></p>
+    <p>Date End: <input value="{{End_Date}}"type="date" name="Date_end" min="{%now 'Y-m-d'%}" required></p>
+    <p>Capacity: <input value="{{Capacity}}"type="number" name="Capacity" ></p>
+    <p>Minimum Price: <input value="{{Min_Price}}"type="number" name="Min_Price"></p>
+    <p>Maximum Price: <input value="{{Max_Price}}" type="number" name="Max_Price"></p>
+    <p>Category: <select name="Category">
+        <option value="">All</option>
+        <option value="econom">Econom</option>
+        <option value="standart">Standart</option>
+        <option value="luxury">Luxery</option>
+    </select></p>
+    <p><button class="btn btn-outline-primary" type="submit">Send</button></p>
+</form>
+{%for room in Rooms%}
+<img src="{{room.image.url}}">
+<h3>{{room.number}}-{{room.category}}</h3>
+<p>Capaciry: {{room.copacity}}</p>
+<p>Price: {{room.price}}</p>
+<p><a href="{%url 'Book_Room'%}?startdate={{Start_Date}}&enddate={{End_Date}}&id={{room.id}}">Book</a></p>
+<hr>
+{%endfor%}
+{%endblock%}

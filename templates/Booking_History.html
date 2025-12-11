@@ -1,0 +1,13 @@
+{%extends 'base.html'%}
+{%block content%}
+<h1>Your bookings:</h1>
+{% if bookings %}
+<ul>
+    {%for booking in bookings %}
+    <li >Room {{booking.room.number}} - Categoty: {{booking.room.category}} - Dates: {{booking.start_date}} to {{booking.end_date}}</li>
+    {%endfor%}
+</ul>
+{%else%}
+<p>You don't have any bookings.</p>
+{%endif%}
+{%endblock%}

@@ -1,0 +1,15 @@
+{%extends 'base.html'%}
+{%block content%}
+<h1>Booking</h1>
+<img src="{{Room.image.url}}">
+<h3>{{Room.number}}-{{Room.category}}</h3>
+<p>Capaciry: {{Room.copacity}}</p>
+<p>Price: {{Room.price}}</p>
+<form method="POST">
+    {%csrf_token%}
+    <p>Date Start: <input value="{{Start_Date}}" type="date" name="Date_start" min="{%now 'Y-m-d'%}" required></p>
+    <p>Date End: <input value="{{End_Date}}"type="date" name="Date_end" min="{%now 'Y-m-d'%}" required></p>
+    <input type="hidden" value="{{Room.id}}" name="Room_id">
+    <button type="submit">Confirm</button>
+</form>
+{%endblock%}

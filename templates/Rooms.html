@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+{%block content%}
+<h1>Rooms List</h1>
+{%for room in Rooms%}
+<img src="{{room.image.url}}">
+<h3>{{room.number}}-{{room.category}}</h3>
+<p>Capaciry: {{room.copacity}}</p>
+<p>Price: {{room.price}}</p>
+<hr>
+{%endfor%}
+{%endblock%}

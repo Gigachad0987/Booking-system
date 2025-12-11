@@ -1,0 +1,7 @@
+{%extends 'base.html'%}
+{%block content%}
+<h1>Booking successfuly created.</h1>
+<p>Room {{booking.room.number}} - {{booking.room.category}}</p>
+<p>Date {{booking.start_date}} - {{booking.end_date}}</p>
+<p><a href="{% url 'Search_Rooms' %}">Back to search</a></p>
+{%endblock%}
